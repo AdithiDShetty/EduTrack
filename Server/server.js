@@ -20,7 +20,9 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://edu-track-git-main-adithi1.vercel.app",
+  "https://edu-track-seven-jet.vercel.app",
+    "https://edu-track-9db89eep2-adithi1.vercel.app",
+
 ];
 
 app.use(
