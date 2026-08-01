@@ -18,9 +18,20 @@ connectDB();
 
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://edu-track-git-main-adithi1.vercel.app",
+];
+
 app.use(
   cors({
-    origin: "https://YOUR-VERCEL-URL.vercel.app",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
