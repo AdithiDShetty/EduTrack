@@ -3,6 +3,7 @@ import Course from "../models/Course.js";
 // CREATE
 export const createCourse = async (req, res) => {
   try {
+     console.log("FILE:", req.file); 
     console.log("BODY:", req.body);
 
     const {
@@ -17,8 +18,7 @@ export const createCourse = async (req, res) => {
       link,
     } = req.body;
 
-    const imagePath = req.file ? req.file.filename : "";
-
+const imagePath = req.file ? req.file.path : "";
     const course = await Course.create({
       title,
       platform,
@@ -68,8 +68,8 @@ export const updateCourse = async (req, res) => {
     };
 
     if (req.file) {
-      updateData.image = req.file.filename;
-    }
+    updateData.image = req.file.path;
+}
 
     const updated = await Course.findByIdAndUpdate(
       req.params.id,

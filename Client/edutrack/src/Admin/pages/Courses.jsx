@@ -99,11 +99,7 @@ export default function Courses() {
         durationUnit: dUnit,         // 👈 ADD THIS
       });
 
-      setPreview(
-        course.image
-          ? `http://localhost:5000/uploads/${course.image}`
-          : null
-      );
+      setPreview(course.image || null);
     } else {
       setEditId(null);
       setForm({
@@ -279,8 +275,8 @@ export default function Courses() {
               {/* IMAGE */}
               {course.image ? (
                 <img
-                  src={`http://localhost:5000/uploads/${course.image}`}
-                  alt=""
+                  src={course.image}
+    alt={course.title}
                   style={{
                     width: "100%",
                     height: 140, // ✅ FIXED
