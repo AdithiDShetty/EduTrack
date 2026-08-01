@@ -1,43 +1,53 @@
 import User from "../models/User.js";
 import Planner from "../models/Planner.js";
 import Order from "../models/Order.js"; // ✅ NEW
-
+import Course from "../models/Course.js";
 // ==============================
 // ✅ GET ALL USERS (ADMIN)
+// ==============================
+// ==============================
+// GET ALL USERS + ADMINS
 // ==============================
 export const getUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password");
 
-    const usersWithProgress = await Promise.all(
+    const usersWithDetails = await Promise.all(
       users.map(async (user) => {
-        const plannerItems = await Planner.find({ user: user._id });
+        let totalCourses = 0;
+        let coursesAdded = 0;
 
-        const totalCourses = plannerItems.length;
+        // ADMIN
+        if (user.role === "admin") {
+          coursesAdded = await Course.countDocuments({
+            createdBy: user._id,
+          });
+        }
 
-        const avgProgress =
-          totalCourses === 0
-            ? 0
-            : Math.round(
-                plannerItems.reduce((acc, item) => {
-                  if (item.status === "Completed") return acc + 100;
-                  if (item.status === "In Progress") return acc + 60;
-                  return acc + 0;
-                }, 0) / totalCourses
-              );
+        // NORMAL USER
+        else {
+          const plannerItems = await Planner.find({
+            user: user._id,
+          });
+
+          totalCourses = plannerItems.length;
+        }
 
         return {
           ...user.toObject(),
           totalCourses,
-          avgProgress,
+          coursesAdded,
         };
       })
     );
 
-    res.json(usersWithProgress);
-
+    res.json(usersWithDetails);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.error("GET USERS ERROR:", err);
+
+    res.status(500).json({
+      message: err.message,
+    });
   }
 };
 

@@ -4,6 +4,7 @@ import Login from "./auth/Login";
 import Register from "./auth/Register";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AuthProvider from "./context/AuthContext";
+import LoginSelection from "./auth/LoginSelection";
 
 // Admin Auth Pages
 import AdminLogin from "./Admin/pages/AdminLogin";
@@ -42,9 +43,14 @@ function App() {
       <BrowserRouter>
         <Routes>
           {/* ================= PUBLIC ================= */}
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+        <Route path="/" element={<Home />} />
+
+{/* Choose User or Admin */}
+<Route path="/login" element={<LoginSelection />} />
+
+{/* User Authentication */}
+<Route path="/user/login" element={<Login />} />
+<Route path="/register" element={<Register />} />
 
           {/* ================= ADMIN AUTH ================= */}
           <Route path="/admin/login" element={<AdminLogin />} />

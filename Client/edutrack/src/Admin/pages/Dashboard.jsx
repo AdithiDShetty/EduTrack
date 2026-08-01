@@ -82,7 +82,7 @@ export default function Dashboard() {
         <StatCard
           title="Total Users"
           value={stats.users}
-          sub="Registered learners"
+          sub="Registered Users"
           icon={<Users size={22} color="#64748b" strokeWidth={1.5} />}
         />
 
@@ -96,7 +96,7 @@ export default function Dashboard() {
         <StatCard
           title="Orders"
           value={totalOrders}
-          sub="2 pending"
+          sub="Orders placed"
           icon={<ShoppingCart size={22} color="#64748b" strokeWidth={1.5} />}
         />
 

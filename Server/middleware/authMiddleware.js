@@ -4,6 +4,7 @@ const authMiddleware = (req, res, next) => {
   try {
     // 🔹 Get Authorization header
     const authHeader = req.headers.authorization;
+   console.log("Authorization Header:", req.headers.authorization); 
 
     // ❌ No header
     if (!authHeader) {
@@ -27,9 +28,12 @@ const authMiddleware = (req, res, next) => {
 
     // 🔹 Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    console.log("Decoded Token:", decoded);
 
     // 🔹 Attach user to request
     req.user = decoded;
+    console.log("Authenticated User:", req.user);
+
 
     next();
   } catch (error) {

@@ -95,7 +95,11 @@ export default function UserSidebar() {
             px: 2,
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+          {/* 🔥 ADDED onClick and cursor: pointer HERE */}
+          <Box 
+            onClick={() => navigate("/")} 
+            sx={{ display: "flex", alignItems: "center", gap: 1.5, cursor: "pointer" }}
+          >
             <Box
               sx={{
                 width: 36,

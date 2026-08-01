@@ -5,7 +5,6 @@ import {
   Paper,
   TextField,
   Button,
-  Avatar,
   Stack,
   Divider,
   Container,
@@ -62,38 +61,23 @@ export default function Profile() {
   };
 
   return (
-    // Center the content both horizontally and vertically
+    // Moved all layout/styling props into the sx object to prevent DOM warnings
     <Box 
-      bgcolor="#f8fafc" 
-      minHeight="100vh" 
-      display="flex" 
-      flexDirection="column" 
-      justifyContent="center" // This centers it vertically
-      py={6}
+      sx={{
+        bgcolor: "#f8fafc",
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center", // This centers it vertically
+        py: 6
+      }}
     >
       <Container maxWidth="sm">
         {/* HEADER AREA */}
-        <Box textAlign="center" mb={4}>
-          {/* <Avatar 
-            sx={{ 
-              width: 90, 
-              height: 90, 
-              margin: 'auto', 
-              mb: 2, 
-              bgcolor: '#2563eb',
-              fontSize: '2rem',
-              fontWeight: 800,
-              boxShadow: '0 8px 16px -4px rgba(37, 99, 235, 0.3)'
-            }}
-          >
-            {form.name ? form.name[0].toUpperCase() : 'U'}
-          </Avatar> */}
+        <Box sx={{ textAlign: "center", mb: 4 }}>
           <Typography variant="h4" fontWeight={800} color="#0f172a" textAlign="center" gutterBottom>
             Profile Settings
           </Typography>
-          {/* <Typography variant="body1" color="text.secondary">
-            Update your photo and personal details.
-          </Typography> */}
         </Box>
 
         <Paper 
@@ -170,7 +154,7 @@ export default function Profile() {
               onClick={handleSave}
               disabled={loading}
               sx={{ 
-                py: 1.8, // Slightly taller button
+                py: 1.8, 
                 borderRadius: 3, 
                 textTransform: 'none', 
                 fontWeight: 700,

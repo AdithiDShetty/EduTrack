@@ -25,6 +25,13 @@ const courseSchema = new mongoose.Schema(
       ref: "Category",
     },
 
+     // Admin who added this course
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
     image: String,
     link: String,
   },

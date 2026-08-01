@@ -20,7 +20,7 @@ export default function Courses() {
   const [courses, setCourses] = useState([]);
   const [filtered, setFiltered] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [showAll, setShowAll] = useState(false);
+  // const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [type, setType] = useState("All");
@@ -85,17 +85,34 @@ export default function Courses() {
   };
 
   const formatDuration = (duration) => {
+    if (!duration) return "";
+
+    const str = String(duration).trim();
+    
+    // Check for the "6 Months" format first
+    if (str.includes(" ")) {
+      const [val, unit] = str.split(" ");
+      if (unit === "Minutes") return `${val}m`;
+      if (unit === "Hours") return `${val}h`;
+      if (unit === "Months") return `${val} mo`;
+      if (unit === "Years") return `${val} yr`;
+      return str;
+    }
+
+    // Handle old numeric formats
     const num = Number(duration);
-    if (!num) return "";
+    if (isNaN(num)) return ""; 
+
     if (num < 1) return `${Math.round(num * 60)}m`;
+    
     if (num % 1 !== 0) {
       const h = Math.floor(num);
       const m = Math.round((num - h) * 60);
       return `${h}h ${m}m`;
     }
+    
     return `${num}h`;
   };
-
   const handleWishlist = async (id) => {
     const cid = String(id);
     try {
@@ -178,28 +195,34 @@ export default function Courses() {
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", gap: 1, overflow: "hidden", mb: 3 }}>
-          {(showAll ? categories : categories.slice(0, 6)).map((cat) => (
-            <Chip
-              key={cat}
-              label={cat}
-              clickable
-              onClick={() => setCategory(cat)}
-              sx={{
-                background: category === cat ? "#1976d2" : "#e5e7eb",
-                color: category === cat ? "#fff" : "#000",
-              }}
-            />
-          ))}
-          {categories.length > 6 && (
-            <Chip
-              label={showAll ? "− Less" : `+${categories.length - 6}`}
-              clickable
-              onClick={() => setShowAll(!showAll)}
-              sx={{ background: "#f1f5f9", fontWeight: 600 }}
-            />
-          )}
-        </Box>
+        <Box
+  sx={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 1,
+    mb: 3,
+    width: "100%",
+  }}
+>
+  {categories.map((cat) => (
+    <Chip
+      key={cat}
+      label={cat}
+      clickable
+      onClick={() => setCategory(cat)}
+      sx={{
+        background: category === cat ? "#1976d2" : "#e5e7eb",
+        color: category === cat ? "#fff" : "#000",
+        fontSize: 13,
+        px: 0.5,
+
+        "&:hover": {
+          background: category === cat ? "#1565c0" : "#d1d5db",
+        },
+      }}
+    />
+  ))}
+</Box>
 
         <Grid container spacing={3}>
           {filtered.map((course) => {

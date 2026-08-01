@@ -14,7 +14,8 @@ import {
   Paper,
   Avatar,
   IconButton,
-  LinearProgress,
+  Chip,
+  MenuItem,
 } from "@mui/material";
 
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -24,6 +25,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState("All");
 
   useEffect(() => {
     fetchUsers();
@@ -38,25 +40,32 @@ export default function Users() {
     await deleteUser(id);
     fetchUsers();
   };
-const filteredUsers = users.filter((user) =>
-  user.name?.toLowerCase().includes(search.toLowerCase()) ||
-  user.email?.toLowerCase().includes(search.toLowerCase())
-);
+
+  const filteredUsers = users.filter((user) => {
+    const matchesSearch =
+      user.name?.toLowerCase().includes(search.toLowerCase()) ||
+      user.email?.toLowerCase().includes(search.toLowerCase());
+
+    const matchesRole =
+      roleFilter === "All" || user.role === roleFilter.toLowerCase();
+
+    return matchesSearch && matchesRole;
+  });
+
   return (
     <Box sx={{ p: 4, backgroundColor: "#f8fafc", minHeight: "100vh" }}>
-      
       {/* HEADER */}
       <Box mb={4}>
-         <Typography
-                      sx={{
-                        fontWeight: 700,
-                        fontSize: 40,
-                        fontFamily: "serif",
-                        letterSpacing: "0.5px",
-                      }}
-                    >
-                      Users
-                    </Typography>
+        <Typography
+          sx={{
+            fontWeight: 700,
+            fontSize: 40,
+            fontFamily: "serif",
+            letterSpacing: "0.5px",
+          }}
+        >
+          Users
+        </Typography>
 
         <Typography
           variant="body1"
@@ -66,27 +75,51 @@ const filteredUsers = users.filter((user) =>
         </Typography>
       </Box>
 
-      {/* SEARCH */}
-      <TextField
-  placeholder="Search users..."
-  variant="outlined"
-  size="small"
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-  sx={{
-    mb: 4,
-    width: 350,
-    backgroundColor: "#fff",
-    borderRadius: 2,
-  }}
-  InputProps={{
-    startAdornment: (
-      <InputAdornment position="start">
-        <SearchIcon sx={{ color: "#9ca3af" }} />
-      </InputAdornment>
-    ),
-  }}
-/>
+      {/* SEARCH AND ROLE FILTER */}
+      <Box
+        sx={{
+          display: "flex",
+          gap: 2,
+          mb: 4,
+          alignItems: "center",
+        }}
+      >
+        <TextField
+          placeholder="Search users..."
+          variant="outlined"
+          size="small"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          sx={{
+            width: 350,
+            backgroundColor: "#fff",
+            borderRadius: 2,
+          }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon sx={{ color: "#9ca3af" }} />
+              </InputAdornment>
+            ),
+          }}
+        />
+
+        <TextField
+          select
+          size="small"
+          label="Role"
+          value={roleFilter}
+          onChange={(e) => setRoleFilter(e.target.value)}
+          sx={{
+            width: 160,
+            backgroundColor: "#fff",
+          }}
+        >
+          <MenuItem value="All">All Roles</MenuItem>
+          <MenuItem value="User">Users</MenuItem>
+          <MenuItem value="Admin">Admins</MenuItem>
+        </TextField>
+      </Box>
 
       {/* TABLE */}
       <TableContainer
@@ -104,6 +137,9 @@ const filteredUsers = users.filter((user) =>
                 USER
               </TableCell>
               <TableCell sx={{ fontWeight: 600, color: "#6b7280" }}>
+                ROLE
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, color: "#6b7280" }}>
                 JOINED
               </TableCell>
               <TableCell
@@ -111,9 +147,6 @@ const filteredUsers = users.filter((user) =>
                 sx={{ fontWeight: 600, color: "#6b7280" }}
               >
                 COURSES
-              </TableCell>
-              <TableCell sx={{ fontWeight: 600, color: "#6b7280" }}>
-                PROGRESS
               </TableCell>
               <TableCell
                 align="center"
@@ -127,9 +160,6 @@ const filteredUsers = users.filter((user) =>
           {/* BODY */}
           <TableBody>
             {filteredUsers.map((user) => {
-              const totalCourses = user.totalCourses || 0;
-const avgProgress = user.avgProgress || 0;
-
               return (
                 <TableRow
                   key={user._id}
@@ -177,44 +207,47 @@ const avgProgress = user.avgProgress || 0;
                     </Box>
                   </TableCell>
 
+                  {/* ROLE */}
+                  <TableCell>
+                    <Chip
+                      label={user.role === "admin" ? "Admin" : "User"}
+                      size="small"
+                      sx={{
+                        fontWeight: 600,
+                        backgroundColor:
+                          user.role === "admin" ? "#f3e8ff" : "#dbeafe",
+                        color:
+                          user.role === "admin" ? "#9333ea" : "#2563eb",
+                      }}
+                    />
+                  </TableCell>
+
                   {/* JOINED */}
                   <TableCell sx={{ fontSize: "14px", color: "#374151" }}>
                     {new Date(user.createdAt).toLocaleDateString()}
                   </TableCell>
 
                   {/* COURSES */}
-                  <TableCell
-                    align="center"
-                    sx={{ fontWeight: 500, fontSize: "14px" }}
-                  >
-                    {totalCourses}
-                  </TableCell>
-
-                  {/* PROGRESS */}
-                  <TableCell>
-                    <Box display="flex" alignItems="center" gap={2}>
-                      <LinearProgress
-                        variant="determinate"
-                        value={avgProgress}
+                  <TableCell align="center">
+                    <Box>
+                      <Typography
                         sx={{
-                          width: "70%",
-                          height: 6,
-                          borderRadius: 5,
-                          backgroundColor: "#e5e7eb",
-                          "& .MuiLinearProgress-bar": {
-                            backgroundColor: "#3b82f6",
-                          },
+                          fontWeight: 600,
+                          fontSize: "14px",
                         }}
-                      />
+                      >
+                        {user.role === "admin"
+                          ? user.coursesAdded || 0
+                          : user.totalCourses || 0}
+                      </Typography>
 
                       <Typography
                         sx={{
-                          fontSize: "13px",
-                          color: "#6b7280",
-                          minWidth: 35,
+                          fontSize: "11px",
+                          color: "#9ca3af",
                         }}
                       >
-                        {avgProgress}%
+                        {user.role === "admin" ? "Added" : "Enrolled"}
                       </Typography>
                     </Box>
                   </TableCell>

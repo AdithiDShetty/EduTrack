@@ -17,6 +17,7 @@ export const getPlanner = async (req, res) => {
           model: "Category",
         },
       });
+      items = items.filter((item) => item.course);
 
     // 2. Get purchased courses
     const orders = await Order.find({
@@ -31,8 +32,8 @@ export const getPlanner = async (req, res) => {
     // 3. Ensure purchased courses exist in planner
     for (const courseId of purchasedCourseIds) {
       const exists = items.find(
-        (i) => i.course._id.toString() === courseId
-      );
+  (i) => i.course && i.course._id.toString() === courseId
+);
 
       if (!exists) {
         const newItem = await Planner.create({
@@ -54,12 +55,14 @@ export const getPlanner = async (req, res) => {
     }
 
     // 4. Attach isPurchased flag
-    const updatedItems = items.map((item) => ({
-      ...item.toObject(),
-      isPurchased: purchasedCourseIds.includes(
-        item.course._id.toString()
-      ),
-    }));
+  const updatedItems = items
+  .filter((item) => item.course)
+  .map((item) => ({
+    ...item.toObject(),
+    isPurchased: purchasedCourseIds.includes(
+      item.course._id.toString()
+    ),
+  }));
 
     res.json(updatedItems);
 

@@ -1,3 +1,4 @@
+//C:\Users\ashith shetty\OneDrive\Desktop\backup\EduTrack\Client\edutrack\src\context\CartContext.jsx
 import {
   createContext,
   useContext,
@@ -43,9 +44,13 @@ export const CartProvider = ({
     }
   };
 
-  useEffect(() => {
+ useEffect(() => {
+  const token = localStorage.getItem("token");
+
+  if (token) {
     fetchCart();
-  }, []);
+  }
+}, []);
 
   // ================= DERIVED COUNT =================
 

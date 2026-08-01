@@ -30,6 +30,7 @@ export const createCourse = async (req, res) => {
       category,
       link,
       image: imagePath,
+      createdBy: req.user.id,
     });
 
     res.json(course);
