@@ -346,8 +346,11 @@ const Home = () => {
               <div style={{ height: '220px', overflow: 'hidden', position: 'relative' }}>
                 {course.image ? (
                   <img 
-                    src={`http://localhost:5000/uploads/${course.image}`} 
-                    alt={course.title} 
+src={
+  course.image?.startsWith("http")
+    ? course.image
+    : `${import.meta.env.VITE_API_URL}/uploads/${course.image}`
+}                    alt={course.title} 
                     style={{ 
                       width: '100%', height: '100%', objectFit: 'cover',
                       transform: hoveredItem === course._id ? 'scale(1.05)' : 'scale(1)',

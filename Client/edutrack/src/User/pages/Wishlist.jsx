@@ -125,7 +125,11 @@ export default function Wishlist() {
                 }}
               >
                 {course.image ? (
-                  <img src={`http://localhost:5000/uploads/${course.image}`} alt="" style={{ width: "100%", height: 150, objectFit: "cover" }} />
+                  <img src={
+  course.image?.startsWith("http")
+    ? course.image
+    : `${import.meta.env.VITE_API_URL}/uploads/${course.image}`
+} alt="" style={{ width: "100%", height: 150, objectFit: "cover" }} />
                 ) : (
                   <Box sx={{ height: 150, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, color: "#cbd5e1", background: "#f1f5f9" }}>
                     {course.title?.charAt(0)}

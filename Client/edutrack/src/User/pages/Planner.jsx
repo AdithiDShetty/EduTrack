@@ -141,7 +141,11 @@ export default function Planner() {
               >
                 {course.image ? (
                   <img
-                    src={`http://localhost:5000/uploads/${course.image}`}
+                    src={
+  course.image?.startsWith("http")
+    ? course.image
+    : `${import.meta.env.VITE_API_URL}/uploads/${course.image}`
+}
                     alt=""
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />

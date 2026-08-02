@@ -129,7 +129,11 @@ const { removeItem } = useCart();
   {course.image ? (
     <Box
       component="img"
-      src={`http://localhost:5000/uploads/${course.image}`}
+      src={
+  course.image?.startsWith("http")
+    ? course.image
+    : `${import.meta.env.VITE_API_URL}/uploads/${course.image}`
+}
       alt={course.title}
       sx={{
         width: 90,

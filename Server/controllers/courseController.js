@@ -43,6 +43,11 @@ const imagePath = req.file ? req.file.path : "";
 // UPDATE
 export const updateCourse = async (req, res) => {
   try {
+    console.log("===== UPDATE COURSE =====");
+    console.log("ID:", req.params.id);
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
+
     const {
       title,
       platform,
@@ -55,32 +60,46 @@ export const updateCourse = async (req, res) => {
       link,
     } = req.body;
 
-    let updateData = {
+    const updateData = {
       title,
       platform,
       instructor,
       duration,
       type,
-      price: price ? Number(price) : 0, // ✅ FIX
+      price: price ? Number(price) : 0,
       description,
       category,
       link,
     };
 
     if (req.file) {
-    updateData.image = req.file.path;
-}
+      updateData.image = req.file.path;
+    }
+
+    console.log("UPDATE DATA:", updateData);
 
     const updated = await Course.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { returnDocument: "after" } // ✅ FIX (no warning)
+      {
+        new: true,
+        runValidators: true,
+      }
     );
 
+    console.log("UPDATED:", updated);
+
     res.json(updated);
+
   } catch (err) {
-    console.error("UPDATE ERROR:", err);
-    res.status(500).json({ message: err.message });
+    console.error("UPDATE ERROR:");
+    console.error(err);
+    console.error(err.stack);
+
+    res.status(500).json({
+      message: err.message,
+      stack: err.stack,
+    });
   }
 };
 
