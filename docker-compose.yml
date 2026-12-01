@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./Server
+    container_name: edutrack-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./Server/.env
+    environment:
+      - PORT=5000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Client/edutrack
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
+    container_name: edutrack-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
