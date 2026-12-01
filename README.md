@@ -7,3 +7,9 @@ The project was developed during my MERN Stack Web Development internship at Cod
 Live Project
 
 🔗 Live Demo: https://edu-track-seven-jet.vercel.app/
+
+## Run with Docker
+1. Install Docker Desktop
+2. Add Server/.env (MONGO_URI, JWT_SECRET, CLOUDINARY_*) and a root .env with VITE_API_URL=http://localhost:5000/api
+3. Run: docker compose up -d --build
+4. Open http://localhost:5173
